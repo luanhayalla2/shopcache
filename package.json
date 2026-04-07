@@ -1,0 +1,32 @@
+{
+  "name": "shopcache-insano",
+  "version": "1.0.0",
+  "description": "Premium Redis-cached virtual store prototype",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "frontend": "npm run dev --prefix frontend"
+  },
+  "dependencies": {
+    "axios": "^1.14.0",
+    "chart.js": "^4.5.1",
+    "concurrently": "^9.2.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "font-awesome": "^4.7.0",
+    "framer-motion": "^12.38.0",
+    "ioredis": "^5.4.1",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^1.7.0",
+    "multer": "^2.1.1",
+    "mysql2": "^3.11.3",
+    "react-chartjs-2": "^5.3.1",
+    "react-router-dom": "^7.14.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}
