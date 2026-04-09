@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
 require('dotenv').config();
 
-const SECRET = process.env.JWT_SECRET || 'segredo';
+const SECRET = process.env.JWT_SECRET || 'segredo123';
 
 module.exports = (req, res, next) => {
   const authHeader = req.headers.authorization;

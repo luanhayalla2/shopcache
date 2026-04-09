@@ -1,26 +1,90 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-  <title>ShopCache</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopCache Enterprise - Loja virtual com cache Redis de alta performance">
+  <title>ShopCache Enterprise - Loja</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h1>🛒 ShopCache</h1>
+<!-- Navbar -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <span class="logo-icon">🛒</span>
+    ShopCache
+  </a>
+  <div class="navbar-links">
+    <a href="index.html" class="active">Loja</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="#" id="nav-user" onclick="logout()">Sair</a>
+  </div>
+</nav>
 
-<button onclick="carregar()">Carregar Produtos</button>
+<div class="store-container page-content">
 
-<p id="info"></p>
+  <!-- Header -->
+  <div class="store-header">
+    <h1>Produtos Premium</h1>
+    <p>Tecnologia de ponta com entrega ultrarrápida via Redis Cache</p>
+  </div>
 
-<div id="produtos"></div>
+  <!-- Cache Info Bar -->
+  <div id="cache-info" class="cache-info-bar" style="display: none;"></div>
 
-<hr>
+  <!-- Toolbar: Search + Filter -->
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Buscar produtos por nome..." oninput="filtrarProdutos()">
+    </div>
+    <div class="filter-chips" id="filter-chips">
+      <button class="chip active" data-category="Todos" onclick="setCategory('Todos', this)">Todos</button>
+      <button class="chip" data-category="Eletrônicos" onclick="setCategory('Eletrônicos', this)">Eletrônicos</button>
+      <button class="chip" data-category="Acessórios" onclick="setCategory('Acessórios', this)">Acessórios</button>
+      <button class="chip" data-category="Fotografia" onclick="setCategory('Fotografia', this)">Fotografia</button>
+      <button class="chip" data-category="Áudio" onclick="setCategory('Áudio', this)">Áudio</button>
+      <button class="chip" data-category="Periféricos" onclick="setCategory('Periféricos', this)">Periféricos</button>
+      <button class="chip" data-category="Geral" onclick="setCategory('Geral', this)">Geral</button>
+    </div>
+  </div>
 
-<h2>Cadastrar Produto</h2>
-<input id="nome" placeholder="Nome">
-<input id="preco" placeholder="Preço">
-<input type="file" id="img">
-<button onclick="cadastrar()">Cadastrar</button>
+  <!-- Product Grid -->
+  <div class="product-grid" id="product-grid">
+    <div class="empty-state loading">
+      <div class="empty-icon">⏳</div>
+      <h3>Carregando produtos...</h3>
+    </div>
+  </div>
+
+</div>
+
+<!-- Product Detail Modal -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-image">
+      <img id="modal-img" src="" alt="Produto">
+    </div>
+    <div class="modal-body">
+      <h2 id="modal-title"></h2>
+      <p class="modal-category" id="modal-category"></p>
+      <div class="modal-price" id="modal-price"></div>
+      <div class="modal-meta">
+        <div class="meta-item">📦 Disponível em estoque</div>
+        <div class="meta-item">🚀 Entrega expressa</div>
+        <div class="meta-item">🔒 Compra segura</div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modal-buy-btn">🛒 Adicionar ao Carrinho</button>
+        <button class="btn btn-secondary" onclick="closeModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toasts"></div>
 
 <script src="carrinho.js"></script>
 <script src="script.js"></script>

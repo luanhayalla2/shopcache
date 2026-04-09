@@ -1,17 +1,66 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-  <title>Login - ShopCache</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopCache Enterprise - Login seguro com cache Redis">
+  <title>Login - ShopCache Enterprise</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h2>Login</h2>
+<div class="login-container page-content">
+  <div class="login-card glass-card">
+    <div class="logo">🛒</div>
+    <h1>ShopCache</h1>
+    <p class="subtitle">Enterprise Cache Platform</p>
 
-<input id="user" placeholder="Usuário (admin)">
-<input id="pass" type="password" placeholder="Senha (123)">
+    <div class="tab-switch">
+      <button id="tab-login" class="active" onclick="switchTab('login')">Entrar</button>
+      <button id="tab-register" onclick="switchTab('register')">Criar Conta</button>
+    </div>
 
-<button onclick="login()">Entrar</button>
+    <!-- Login Form -->
+    <div id="form-login">
+      <div class="form-group">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" placeholder="admin@email.com">
+      </div>
+      <div class="form-group">
+        <label for="login-pass">Senha</label>
+        <input type="password" id="login-pass" placeholder="••••••">
+      </div>
+      <button id="btn-login" class="btn btn-primary" onclick="login()">
+        Entrar
+      </button>
+    </div>
+
+    <!-- Register Form -->
+    <div id="form-register" style="display: none;">
+      <div class="form-group">
+        <label for="reg-name">Nome completo</label>
+        <input type="text" id="reg-name" placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Email</label>
+        <input type="email" id="reg-email" placeholder="seu@email.com">
+      </div>
+      <div class="form-group">
+        <label for="reg-pass">Senha</label>
+        <input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres">
+      </div>
+      <button id="btn-register" class="btn btn-success" onclick="registrar()">
+        Criar Conta
+      </button>
+    </div>
+
+    <div class="login-footer">
+      <p>Demo: admin@email.com / 123456</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toasts"></div>
 
 <script src="login.js"></script>
 </body>

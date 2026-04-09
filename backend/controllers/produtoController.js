@@ -14,27 +14,47 @@ async function listar(req, res) {
   }
 }
 
-async function criar(req, res) {
-  const { nome, preco, categoria } = req.body;
-  
-  // Imagem vem do Multer (req.file)
-  if (!req.file) {
-    return res.status(400).send('Imagem é obrigatória');
-  }
-
-  const imagemUrl = `/uploads/${req.file.filename}`;
-
+async function buscarPorId(req, res) {
+  const start = Date.now();
   try {
-    await service.criarProduto({ 
-      nome, 
-      preco: parseFloat(preco), 
-      categoria, 
-      imagem: imagemUrl 
+    const { data, source } = await service.buscarPorId(req.params.id);
+    if (!data) {
+      return res.status(404).json({ error: 'Produto não encontrado' });
+    }
+    res.json({
+      time: Date.now() - start,
+      source,
+      data
     });
-    res.status(201).send('Produto criado com sucesso e cache invalidado!');
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 }
 
-module.exports = { listar, criar };
+async function criar(req, res) {
+  const { nome, preco, categoria } = req.body;
+
+  // Image is optional — use placeholder if not provided
+  let imagemUrl = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format';
+  if (req.file) {
+    imagemUrl = `/uploads/${req.file.filename}`;
+  }
+
+  if (!nome || !preco) {
+    return res.status(400).json({ error: 'Nome e preço são obrigatórios' });
+  }
+
+  try {
+    await service.criarProduto({
+      nome,
+      preco: parseFloat(preco),
+      categoria: categoria || 'Geral',
+      imagem: imagemUrl
+    });
+    res.status(201).json({ message: 'Produto criado com sucesso e cache invalidado!' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+}
+
+module.exports = { listar, buscarPorId, criar };

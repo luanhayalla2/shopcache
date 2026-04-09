@@ -1,16 +1,6 @@
-const Redis = require('ioredis');
-require('dotenv').config();
-
-const redis = new Redis({
-  host: process.env.REDIS_HOST || 'localhost',
-  port: process.env.REDIS_PORT || 6379,
-  retryStrategy: (times) => {
-    const delay = Math.min(times * 50, 2000);
-    return delay;
-  }
-});
-
-redis.on('error', (err) => console.error('Redis Connection Error:', err));
-redis.on('connect', () => console.log('⚡ Connected to Redis'));
-
-module.exports = redis;
+module.exports = {
+  get: async () => { throw new Error('Mock Redis Offline'); },
+  setex: async () => { throw new Error('Mock Redis Offline'); },
+  del: async () => { throw new Error('Mock Redis Offline'); },
+  on: (event, cb) => { if (event === 'error') cb(new Error('Mocking offline state')); }
+};
